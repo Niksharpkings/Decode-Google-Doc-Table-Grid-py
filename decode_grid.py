@@ -11,13 +11,10 @@ def decode_google_doc(url: str) -> None:
         | x-coordinate | Character | y-coordinate |
     Reconstruct the grid and print the hidden message.
     """ # Docstring explaining the function purpose and expected table format
-
     # Open the URL and fetch the HTML content from the published Google Doc
     with urlopen(url) as response: # Open the URL and fetch the response
         html = response.read().decode("utf-8") # Decode the response bytes to UTF-8 string
-
     cells = re.findall(r"<td[^>]*>(.*?)</td>", html, re.DOTALL) # Extract all table cell data from HTML using regex pattern for <td> tags
-
     # Initialize list to store cleaned cell text without HTML tags
     cleaned = [] # List to store cleaned cell text without HTML tags
     # Iterate through each extracted cell
@@ -31,10 +28,8 @@ def decode_google_doc(url: str) -> None:
         )
         # Add cleaned text to the list
         cleaned.append(text) # Append cleaned text to the list of cleaned cells
-
     # Initialize list to store coordinate and character tuples
     points = [] # List to store valid (x, y, character) tuples extracted from the table
-
     # Iterate through cleaned cells in groups of 3 (x, char, y pattern)
     for i in range(0, len(cleaned) - 2, 3):  # Process cells in groups of three (x, char, y)
         x_str, char, y_str = cleaned[i:i+3]  # Extract x-coordinate, character, and y-coordinate from three consecutive cells
@@ -51,7 +46,6 @@ def decode_google_doc(url: str) -> None:
         except ValueError: # Catch conversion errors from header rows or invalid data
             # Skip rows that contain non-integer coordinates
             continue # Skip this row and move to the next one
-
     # Check if any valid coordinate data was found
     if not points: # If no valid points were found, raise an error
         # Raise error if no valid data points extracted
