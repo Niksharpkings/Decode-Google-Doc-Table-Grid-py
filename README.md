@@ -143,6 +143,7 @@ SHARPIO - https://docs.google.com/document/d/e/2PACX-1vQnHIbUsARBhaNpFCvCelfmMZW
  ▀▀▄ █▀▀█ █▀▀█ █▀▀█ █▀▀█  █  █   █
 ▀▄▄▀ █  █ █  █ █ ▀█ █    ▄█▄ ▀▄▄▀
 ```
+> • The simplified example document linked above draws out the letters 'SHARPIO':
 
 ## Example #2:
 ### Input Grid: 
@@ -164,15 +165,13 @@ F - (dataannotation.tech Google-Doc) - https://docs.google.com/document/d/e/2PAC
 |--------------|-----------|-------------|
 ```
 
-Output Grid:
-
+### Output Grid:
 ```
 █▀▀▀
 █▀▀ 
 █   
 ```
 > • The simplified example document linked above draws out the letter 'F':
-
 ## Features
 > - ✅ **Language:** Python
 > - ✅ **No external dependencies** – pure Python
