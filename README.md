@@ -49,10 +49,12 @@ https://docs.google.com/document/d/e/.../pub
 
 ## How It Works
 
-> 1. **Fetch the document** – Reads the published as Google Doc terminal/console code
-> 2. **Parse the table** – Extracts x-coordinate, character, and y-coordinate from each row
-> 3. **Build the grid** – Creates a 2D map, filling unspecified positions with spaces
-> 4. **Print top to bottom** – x increases to the right; y increases upward, so the largest y is printed first
+> 1. **Validate and fetch the document** – Accepts only a published Google Docs URL, retrieves the document's public HTML, and verifies that the response contains usable table data.
+> 2. **Locate and parse the input table** – Finds the table that matches the expected format, then reads each data row and extracts three values: the **x-coordinate**, the **Unicode character**, and the **y-coordinate**.
+> 3. **Validate each grid entry** – Converts coordinates to non-negative integers, verifies that they fit within the supported integer range, and confirms that the character is a valid single Unicode code point.
+> 4. **Build the coordinate grid** – Stores each character at `(x, y)` in an in-memory 2D map, tracks the smallest and largest coordinates, and fills every unspecified position inside the resulting bounds with a space character.
+> 5. **Determine the correct orientation** – Treats **x as the horizontal axis** (increasing from left to right) and **y as the vertical axis** (increasing from bottom to top).
+> 6. **Render and print the graphic** – Iterates through rows from the highest y-coordinate down to zero and then prints each row from the lowest x-coordinate to the highest, preserving blank columns and lines so the fixed-width output reveals the hidden uppercase message.
 
 ## Example #1:
 
