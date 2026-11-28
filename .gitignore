@@ -424,3 +424,9 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+/Decode-Google-Doc-Table-Grid-py/Backup-1
+Backup-1
+Backup-1/*
+**/Backup-1/
+**/Backup-1/*
