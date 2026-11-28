@@ -183,10 +183,11 @@ SHARPIO - https://docs.google.com/document/d/e/2PACX-1vQnHIbUsARBhaNpFCvCelfmMZW
 | 32           | ▀         | 0           |
 |--------------|-----------|-------------|
 
-
+SH - https://docs.google.com/document/d/e/2PACX-1vRCOhSr9-A6fc9Hz7MvagLYbupmxC4GDSIU1cobPTIxq0EPoJJsZwK_quP6NBDBSEzh_Z6Tx-8lFXub/pub
 █▀▀▀▯█▯█
 ▀▀▀█▯████
 █▀▀▀▯█▭█
+
 
 | x-coordinate | Character | y-coordinate |
 |--------------|-----------|-------------|
@@ -206,7 +207,7 @@ SHARPIO - https://docs.google.com/document/d/e/2PACX-1vQnHIbUsARBhaNpFCvCelfmMZW
 | 5            | █         | 1           |
 | 6            | █         | 1           |
 | 7            | █         | 1           |
-| 8            | █         | 1           |
+| 8            |           | 1           |
 | 0            | █         | 0           |
 | 1            | ▀         | 0           |
 | 2            | ▀         | 0           |
