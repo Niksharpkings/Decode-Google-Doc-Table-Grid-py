@@ -19,15 +19,6 @@
 > • Any positions in the grid that do not have a specified character should be filled with a space character.
 > • You can assume the document will always have the same format as the example document linked above.
 
-## Example:
-
-> Document showing the format of the input data for the coding assessment exercise:
-
-### Example URL:
-```
-https://docs.google.com/document/d/e/.../pub
-```
-
 ## Note:
 > The coordinates (0, 0) will always correspond to the same corner of the grid as in this example, so make sure to understand in which directions the x- and y-coordinates increase.
 
@@ -46,23 +37,121 @@ https://docs.google.com/document/d/e/.../pub
 > • From the project directory:
 > • Decodes the document and prints the grid.
 
-```
+```bash
 python decode_grid.py <published-google-doc-url>
 ```
+
+### Example Published Google Doc URL:
+
+```text
+https://docs.google.com/document/d/e/.../pub
+```
+
 ## How It Works
 
-1. **Fetch the document** – Reads the published as Google Doc terminal/console code
-2. **Parse the table** – Extracts x-coordinate, character, and y-coordinate from each row
-3. **Build the grid** – Creates a 2D map, filling unspecified positions with spaces
-4. **Print top to bottom** – x increases to the right; y increases upward, so the largest y is printed first
+> 1. **Fetch the document** – Reads the published as Google Doc terminal/console code
+> 2. **Parse the table** – Extracts x-coordinate, character, and y-coordinate from each row
+> 3. **Build the grid** – Creates a 2D map, filling unspecified positions with spaces
+> 4. **Print top to bottom** – x increases to the right; y increases upward, so the largest y is printed first
+
+## Example #1:
+
+> Document showing the format of the input data for the coding assessment exercise:
 
 ## Example
 
-Input Table (Google Doc):
+### Input Table (Google Doc):
 
-```Google-Doc
-https://docs.google.com/document/d/e/2PACX-1vTMOmshQe8YvaRXi6gEPKKlsC6UpFJSMAk4mQjLm_u1gmHdVVTaeh7nBNFBRlui0sTZ-snGwZM4DBCT/pub
+SHARPIO - https://docs.google.com/document/d/e/2PACX-1vQnHIbUsARBhaNpFCvCelfmMZWLZ7-7rdc8Pz9eipVTimPaapoM5mc7myCX6O5tBy8qHZaHPBf3vJiX/pub
 
+#### Terminal:
+<code>python decode_grid.py https://docs.google.com/document/d/e/2PACX-1vQnHIbUsARBhaNpFCvCelfmMZWLZ7-7rdc8Pz9eipVTimPaapoM5mc7myCX6O5tBy8qHZaHPBf3vJiX/pub</code>
+
+| x-coordinate | Character | y-coordinate |
+|--------------|-----------|-------------|
+| 0            | ▄         | 2           |
+| 1            | ▀         | 2           |
+| 2            | ▀         | 2           |
+| 3            | ▄         | 2           |
+| 5            | █         | 2           |
+| 8            | █         | 2           |
+| 10           | ▄         | 2           |
+| 11           | ▀         | 2           |
+| 12           | ▀         | 2           |
+| 13           | ▄         | 2           |
+| 15           | █         | 2           |
+| 16           | ▀         | 2           |
+| 17           | ▀         | 2           |
+| 18           | ▄         | 2           |
+| 20           | █         | 2           |
+| 21           | ▀         | 2           |
+| 22           | ▀         | 2           |
+| 23           | ▄         | 2           |
+| 25           | ▀         | 2           |
+| 26           | █         | 2           |
+| 27           | ▀         | 2           |
+| 29           | ▄         | 2           |
+| 30           | ▀         | 2           |
+| 31           | ▀         | 2           |
+| 32           | ▄         | 2           |
+| 1            | ▀         | 1           |
+| 2            | ▀         | 1           |
+| 3            | ▄         | 1           |
+| 5            | █         | 1           |
+| 6            | ▀         | 1           |
+| 7            | ▀         | 1           |
+| 8            | █         | 1           |
+| 10           | █         | 1           |
+| 11           | ▀         | 1           |
+| 12           | ▀         | 1           |
+| 13           | █         | 1           |
+| 15           | █         | 1           |
+| 16           | ▀         | 1           |
+| 17           | ▀         | 1           |
+| 18           | █         | 1           |
+| 20           | █         | 1           |
+| 21           | ▀         | 1           |
+| 22           | ▀         | 1           |
+| 23           | █         | 1           |
+| 26           | █         | 1           |
+| 29           | █         | 1           |
+| 33           | █         | 1           |
+| 0            | ▀         | 0           |
+| 1            | ▄         | 0           |
+| 2            | ▄         | 0           |
+| 3            | ▀         | 0           |
+| 5            | █         | 0           |
+| 8            | █         | 0           |
+| 10           | █         | 0           |
+| 13           | █         | 0           |
+| 15           | █         | 0           |
+| 17           | ▀         | 0           |
+| 18           | █         | 0           |
+| 20           | █         | 0           |
+| 25           | ▄         | 0           |
+| 26           | █         | 0           |
+| 27           | ▄         | 0           |
+| 29           | ▀         | 0           |
+| 30           | ▄         | 0           |
+| 31           | ▄         | 0           |
+| 32           | ▀         | 0           |
+|--------------|-----------|-------------|
+
+### Output Grid:
+```
+▄▀▀▄ █  █ ▄▀▀▄ █▀▀▄ █▀▀▄ ▀█▀ ▄▀▀▄
+ ▀▀▄ █▀▀█ █▀▀█ █▀▀█ █▀▀█  █  █   █
+▀▄▄▀ █  █ █  █ █ ▀█ █    ▄█▄ ▀▄▄▀
+```
+
+## Example #2:
+### Input Grid: 
+F - (dataannotation.tech Google-Doc) - https://docs.google.com/document/d/e/2PACX-1vTMOmshQe8YvaRXi6gEPKKlsC6UpFJSMAk4mQjLm_u1gmHdVVTaeh7nBNFBRlui0sTZ-snGwZM4DBCT/pub
+
+#### Terminal:
+<code>python decode_grid.py https://docs.google.com/document/d/e/2PACX-1vTMOmshQe8YvaRXi6gEPKKlsC6UpFJSMAk4mQjLm_u1gmHdVVTaeh7nBNFBRlui0sTZ-snGwZM4DBCT/pub</code>
+
+```Google-Doc 
 | x-coordinate | Character | y-coordinate |
 |--------------|-----------|-------------|
 | 0            | █         | 0           |
@@ -85,21 +174,22 @@ Output Grid:
 > • The simplified example document linked above draws out the letter 'F':
 
 ## Features
-- ✅ **Language:** Python
-- ✅ **No external dependencies** – pure Python
-- ✅ **Dependencies:** None
-- ✅ **Handles Unicode characters** entities correctly
-- ✅ **Full input validation** – coordinates, table structure, and URL format
-- ✅ **Secure URL validation** – only accepts published Google Docs URLs
-- ✅ **Interactive web interface** – visual feedback, error messages, source code display
-- ✅ **Command-line support** – easy to integrate into scripts
+> - ✅ **Language:** Python
+> - ✅ **No external dependencies** – pure Python
+> - ✅ **Dependencies:** None
+> - ✅ **Handles Unicode characters** entities correctly
+> - ✅ **Full input validation** – coordinates, table structure, and URL format
+> - ✅ **Secure URL validation** – only accepts published Google Docs URLs
+> - ✅ **Interactive web interface** – visual feedback, error messages, source code display
+> - ✅ **Command-line support** – easy to integrate into scripts
 
 ## Technical Details
 ### Validation Rules
 
-The decoder validates:
+> The decoder validates:
 
-- Published Google Docs URLs (`https://docs.google.com/document/d/e/.../pub`)
-- Table structure (exactly 3 columns with correct headers: x-coordinate, character, y-coordinate)
-- Coordinates are non-negative integers within safe integer range
-- Characters are single Unicode code points
+> - Published Google Docs URLs (`https://docs.google.com/document/d/e/.../pub`)
+> - Table structure (exactly 3 columns with correct headers: x-coordinate, character, y-coordinate)
+> - Coordinates are non-negative integers within safe integer range
+> - Characters are single Unicode code points
+
