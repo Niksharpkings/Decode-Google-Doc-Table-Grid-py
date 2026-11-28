@@ -4,6 +4,9 @@ import sys
 from urllib import error
 from urllib.request import urlopen
 
+# Author: Nikita "Nik"/"niksharpkings" Sharpio
+# For: dataannotation.tech job application
+# My Github - https://github.com/Niksharpkings/Decode-Google-Doc-Table-Grid-py/
 # Define main function that takes a Google Doc URL and prints the decoded grid
 def decode_google_doc(url: str) -> None:
     """
